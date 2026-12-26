@@ -1,0 +1,10 @@
+{
+ "stations":["台北","板橋","桃園","新竹","台中","嘉義","台南","高雄"],
+ "departures":[360,420,480,540,600,660,720,780,795,840,900,960,1020,1080,1140,1200,1260],
+ "routes":[
+  {"code":"A","num":"61","ride":90,"offset":0,"premium":80,"changes":0},
+  {"code":"B","num":"28","ride":115,"offset":-30,"premium":0,"changes":1},
+  {"code":"C","num":"75","ride":85,"offset":25,"premium":0,"changes":0}
+ ]
+}
+

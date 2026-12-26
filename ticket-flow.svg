@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="rail-flow" viewBox="0 0 800 1200" width="800" height="1200" role="img" aria-labelledby="flow-name flow-desc">
+<title id="flow-name">一筆訂票請求的資料流</title>
+<desc id="flow-desc">乘客提出行程。本機套用個人記憶，地端模型解析需求，本機重建允許欄位並檢查。不合規時攔截。通過後，雲端比較候選或離線播放範例，最後由本機回填，乘客確認模擬出票。</desc>
+<style>
+#rail-flow{--paper:var(--background,#ffffff);--ink:var(--foreground,#142f43);--sea:var(--viz-series-1,#007768);--sky:var(--viz-series-2,#365bc1);--err:var(--red,#bc3939);--tone:color-mix(in srgb,var(--sea) 78%,var(--ink));--blueink:color-mix(in srgb,var(--sky) 78%,var(--ink));--low:color-mix(in srgb,var(--ink) 80%,var(--paper));--rule:color-mix(in srgb,var(--ink) 20%,var(--paper));font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+#rail-flow text{fill:var(--ink);font-size:18px;font-weight:500}
+#rail-flow .main{font-size:32px;font-weight:700}
+#rail-flow .lead{font-size:21px;font-weight:700}
+#rail-flow .sub{font-size:17px;fill:var(--low)}
+#rail-flow .small{font-size:17px;font-weight:700}
+#rail-flow .sea{fill:var(--tone)}
+#rail-flow .sky{fill:var(--blueink)}
+#rail-flow .red{fill:color-mix(in srgb,var(--err) 81%,var(--ink))}
+#rail-flow .node{fill:color-mix(in srgb,var(--sea) 5%,var(--paper));stroke:color-mix(in srgb,var(--sea) 43%,var(--paper));stroke-width:1.5}
+#rail-flow .branch{fill:color-mix(in srgb,var(--ink) 3%,var(--paper));stroke:var(--rule);stroke-width:1.5}
+#rail-flow .wire{stroke:var(--tone);stroke-width:2.5;stroke-linejoin:round;fill:none;marker-end:url(#arrT)}
+#rail-flow .side{stroke-dasharray:5 5;stroke-width:2}
+#rail-flow .sym{fill:none;stroke:var(--tone);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+#rail-flow .num{fill:var(--paper);font-weight:700;font-size:17px;text-anchor:middle;font-family:Arial,sans-serif}
+</style>
+<defs>
+<marker id="arrT" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L6.5 3.5 0 7Z" fill="var(--tone)"></path></marker>
+<marker id="arrB" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L6.5 3.5 0 7Z" fill="var(--blueink)"></path></marker>
+<marker id="arrR" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L6.5 3.5 0 7Z" fill="var(--err)"></path></marker>
+</defs>
+<rect width="800" height="1200" fill="var(--paper)"></rect>
+<g class="sym" transform="translate(26 20)">
+<rect x="1" y="0" width="32" height="31" rx="8"></rect><path d="M1 18H33M17 6V18M9 7H25M9 31L4 38M25 31L30 38M7 35H27"></path><circle cx="9" cy="24" r="1.4"></circle><circle cx="25" cy="24" r="1.4"></circle>
+</g>
+<text x="76" y="51" class="main">一筆訂票請求的資料流</text>
+<rect x="24" y="75" width="752" height="68" rx="15" fill="color-mix(in srgb,var(--ink) 6%,var(--paper))"></rect>
+<text x="45" y="116" class="lead">「明天從家附近到高雄，下午三點前到，照平常的偏好訂票。」</text>
+<path d="M259 143V173M259 254V285M259 376V407M259 506V537M259 662V697M259 785V831" class="wire"></path>
+<g id="local-memory">
+<rect x="24" y="174" width="470" height="80" rx="13" class="node"></rect>
+<circle cx="55" cy="204" r="17" fill="var(--tone)"></circle><text x="55" y="210" class="num">1</text>
+<text x="85" y="211" class="lead">本機先處理私人資訊</text>
+<text x="85" y="239" class="sub">將「家附近」換成起站代號，先檢查敏感輸入</text>
+<rect x="544" y="174" width="232" height="332" rx="15" class="node"></rect>
+<g transform="translate(563 195)" class="sym"><rect x="0" y="9" width="21" height="17" rx="3"></rect><path d="M4 9V6a6.5 6.5 0 0 1 13 0V9M10.5 16V20"></path></g>
+<text x="593" y="217" class="lead sea">個人記憶中心</text>
+<text x="563" y="250" class="small sea">本機加密保存</text>
+<path d="M563 269H757M563 390H757" stroke="var(--rule)"></path>
+<text x="563" y="298" class="small">本機程式使用</text>
+<text x="563" y="326" class="sub">常用地點、座位偏好</text>
+<text x="563" y="354" class="sub">生日用來判斷票種</text>
+<text x="563" y="421" class="small">模型無法直接讀取</text>
+<text x="563" y="449" class="sub">姓名、證件、模擬卡</text>
+<text x="563" y="477" class="sub">住址及自訂欄位</text>
+<path d="M544 214H496" class="wire side"></path><path d="M544 457H496" class="wire side"></path>
+</g>
+<g id="local-model">
+<rect x="24" y="286" width="470" height="90" rx="13" class="node"></rect>
+<circle cx="55" cy="316" r="17" fill="var(--tone)"></circle><text x="55" y="322" class="num">2</text>
+<text x="85" y="323" class="lead">地端模型辨識個資與行程</text>
+<text x="85" y="354" class="sub">本機或受信任的內網主機，離線時用預設結果</text>
+<rect x="24" y="408" width="470" height="98" rx="13" class="node"></rect>
+<circle cx="55" cy="437" r="17" fill="var(--tone)"></circle><text x="55" y="443" class="num">3</text>
+<text x="85" y="444" class="lead">本機套用偏好、查詢模擬車次</text>
+<text x="85" y="477" class="sub">建立候選方案 A、B、C，車次對照留在本機</text>
+</g>
+<rect x="24" y="538" width="752" height="124" rx="13" class="node"></rect>
+<circle cx="55" cy="568" r="17" fill="var(--tone)"></circle><text x="55" y="574" class="num">4</text>
+<text x="85" y="575" class="lead">本機依隱私等級重新組成請求</text>
+<path d="M405 591V647" stroke="var(--rule)" stroke-width="1.5"></path>
+<text x="49" y="609" class="small sea">進階保護</text><text x="49" y="639" class="sub">方案代號、時間差、價差、轉乘與偏好</text>
+<text x="430" y="609" class="small sea">基本保護</text><text x="430" y="639" class="sub">可另加起訖站、乘車日期與到站期限</text>
+<path d="M63 698H455L494 742 455 785H63L24 742Z" style="fill:color-mix(in srgb,var(--sea) 11%,var(--paper));stroke:var(--tone);stroke-width:2"></path>
+<text x="259" y="735" text-anchor="middle" class="lead sea">所有欄位都通過本機檢查？</text>
+<text x="259" y="763" text-anchor="middle" class="sub">核對允許欄位、格式與數值範圍</text>
+<path d="M495 742H542" fill="none" stroke="var(--err)" stroke-width="2.5" marker-end="url(#arrR)"></path>
+<text x="519" y="730" class="small red" text-anchor="middle">否</text>
+<rect x="544" y="693" width="232" height="102" rx="13" style="fill:color-mix(in srgb,var(--err) 6%,var(--paper));stroke:var(--err);stroke-width:1.5"></rect>
+<text x="563" y="723" class="lead red">攔截，停止送出</text><text x="563" y="752" class="sub">例如仍含電話欄位</text><text x="563" y="779" class="small red">雲端呼叫 0 次</text>
+<text x="275" y="814" class="small sea">是</text>
+<rect x="24" y="832" width="470" height="74" rx="13" class="node"></rect>
+<circle cx="55" cy="860" r="17" fill="var(--tone)"></circle><text x="55" y="866" class="num">5</text>
+<text x="85" y="866" class="lead">確認送出方式</text>
+<text x="85" y="892" class="sub">人工先預覽並確認，或檢查通過後自動送出</text>
+<path d="M259 906V947" style="stroke:var(--blueink);stroke-width:2.6;fill:none;marker-end:url(#arrB)"></path>
+<text x="275" y="934" class="small sky">真實 API · 雲端呼叫 1 次</text>
+<rect x="24" y="949" width="470" height="106" rx="13" style="fill:color-mix(in srgb,var(--sky) 7%,var(--paper));stroke:var(--blueink);stroke-width:1.6"></rect>
+<circle cx="55" cy="979" r="17" fill="var(--blueink)"></circle><text x="55" y="985" class="num">6</text>
+<text x="85" y="986" class="lead sky">雲端模型比較方案，回傳推薦</text>
+<text x="85" y="1015" class="sub">排除遲到的 C。直達 A 比 B 多付 80 元，</text>
+<text x="85" y="1040" class="sub">符合願多付 100 元的偏好，首選 A、備選 B。</text>
+<path d="M494 868H542" class="wire side"></path>
+<rect x="544" y="832" width="232" height="144" rx="13" class="branch"></rect>
+<text x="563" y="866" class="lead">離線展示</text>
+<text x="563" y="897" class="sub">兩端皆用預設回應</text>
+<text x="563" y="925" class="sub">沿用本機欄位檢查</text>
+<text x="563" y="955" class="small">模型呼叫 0 次</text>
+<path d="M660 976V1092" class="wire side"></path><path d="M259 1055V1092" class="wire"></path>
+<rect x="24" y="1094" width="752" height="87" rx="14" class="node"></rect>
+<circle cx="55" cy="1124" r="17" fill="var(--tone)"></circle><text x="55" y="1130" class="num">7</text>
+<text x="85" y="1131" class="lead">本機驗證車次，帶入乘客資料與模擬卡</text>
+<text x="85" y="1162" class="sub">核對代號及到站限制，乘客看過遮罩摘要並確認後才產生模擬票。</text>
+<g class="sym" transform="translate(697 1117)"><path d="M0 0H56V12a8 8 0 0 0 0 16V40H0V28a8 8 0 0 0 0-16ZM37 0V40" stroke-dasharray="180 0"></path><path d="M12 19L18 25 28 14"></path></g>
+</svg>

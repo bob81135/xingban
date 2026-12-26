@@ -1,0 +1,21 @@
+# Copy to models.toml beside the executable (or server.py). Restart after editing.
+# Only trusted server-side configuration can approve a host or model.
+[local]
+base_url = "http://127.0.0.1:11434/v1"
+model = "qwen3:8b"
+key_env = "COMPANION_LOCAL_KEY"
+# Enable only after confirming this model is installed and cloud routing is off.
+approved = false
+
+[lan]
+base_url = "https://192.168.1.50:8443/v1"
+model = "intranet-model"
+key_env = "COMPANION_LAN_KEY"
+# ca_file = "company-ca.pem"
+approved = false
+
+[cloud]
+base_url = "https://api.openai.com/v1"
+model = "gpt-4.1-mini"
+key_env = "COMPANION_CLOUD_KEY"
+approved = false
